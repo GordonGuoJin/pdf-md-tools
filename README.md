@@ -1,0 +1,44 @@
+[PDFMDTools — convert PDF and Markdown in your browser](https://pdfmdtools.com/)
+
+# PDF and Markdown: local browser workflows
+
+Practical usage notes and a small English fixture for two existing tools:
+
+| Job | Open the tool | What you provide | What you download |
+| --- | --- | --- | --- |
+| MD to PDF | [Markdown to PDF](https://pdfmdtools.com/markdown-to-pdf) | Pasted Markdown or one local `.md` file | PDF |
+| PDF to MD | [PDF to Markdown](https://pdfmdtools.com/) | One PDF with a readable text layer | Editable `.md` text |
+
+This is a usage repository, not the website's source code, a standalone converter or an API client. It does not upload or process files itself.
+
+## MD to PDF
+
+1. Open the Markdown to PDF tool linked above.
+2. Paste the contents of [`examples/meeting-notes.md`](examples/meeting-notes.md), or choose your own Markdown file.
+3. Review the preview. Choose the available PDF page settings and download the PDF.
+4. Open the downloaded file. Check heading order, emphasis, list indentation, code spacing, table rows and link destinations.
+
+The preview and PDF export use different rendering paths. A correct preview alone is not proof of a correct PDF. Long tables, images, mathematical notation and diagrams need their own output checks. Syntax-highlighting colors are not preserved in the PDF.
+
+## PDF to MD
+
+1. Open the homepage converter linked above.
+2. Choose a PDF containing selectable text. This homepage converter does **not** perform OCR on image-only scans.
+3. Review the page previews and any text-layer warnings. Choose the pages you need.
+4. Compare the extracted Markdown with the PDF, then copy it or download the `.md` file.
+
+A PDF is not the original editable document. Columns, tables, reading order, line breaks and heading levels may need correction. A successful download does not establish that every character or layout detail was retained. Do not expect a PDF-to-MD-to-PDF round trip to reproduce the original layout.
+
+## A repeatable check
+
+Use the same file when comparing settings. Keep the original input and the actual downloaded output, then record specific differences rather than reporting only that conversion succeeded. The included fixture contains English headings, emphasis, nested lists, a table, indented code and a link. It is a small example, not an accuracy benchmark or a promise about other documents.
+
+## File privacy and network boundaries
+
+Local file conversion takes place in the visitor's browser without uploading document contents to a conversion server. Loading the website and analytics still makes network requests. Remote Markdown URLs and externally hosted images may contact their hosts. Use local files when you want to avoid supplying a source URL, and review the site's [privacy policy](https://pdfmdtools.com/privacy) for page-visit data and affiliate requests.
+
+No login is required to use these converters. Keep your downloaded output yourself: this workflow is not a saved-history service.
+
+## Feedback
+
+For a reproducible problem, report the tool URL, browser, settings and what differs in the output. Do not post confidential documents in public issues. Contact details are on the [contact page](https://pdfmdtools.com/contact).
