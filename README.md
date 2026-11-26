@@ -7,7 +7,7 @@ Practical usage notes and a small English fixture for two existing tools:
 | Job | Open the tool | What you provide | What you download |
 | --- | --- | --- | --- |
 | MD to PDF | [Markdown to PDF](https://pdfmdtools.com/markdown-to-pdf) | Pasted Markdown or one local `.md` file | PDF |
-| PDF to MD | [PDF to Markdown](https://pdfmdtools.com/) | One PDF with a readable text layer | Editable `.md` text |
+| PDF to MD | [PDF to Markdown](https://pdfmdtools.com/) | One PDF with selectable text or image-only English pages | Editable `.md` text |
 
 This is a usage repository, not the website's source code, a standalone converter or an API client. It does not upload or process files itself.
 
@@ -23,11 +23,13 @@ The preview and PDF export use different rendering paths. A correct preview alon
 ## PDF to MD
 
 1. Open the homepage converter linked above.
-2. Choose a PDF containing selectable text. This homepage converter does **not** perform OCR on image-only scans.
+2. Choose a PDF. Selectable text is extracted directly; image-only English pages can use local OCR. Check recognized text against the original PDF before using it.
 3. Review the page previews and any text-layer warnings. Choose the pages you need.
 4. Compare the extracted Markdown with the PDF, then copy it or download the `.md` file.
 
 A PDF is not the original editable document. Columns, tables, reading order, line breaks and heading levels may need correction. A successful download does not establish that every character or layout detail was retained. Do not expect a PDF-to-MD-to-PDF round trip to reproduce the original layout.
+
+English recognition works best on clear printed text. It does not reconstruct the original layout, pictures, equations or table relationships. See the [English scan fixture, actual Markdown output and check report](https://pdfmdtools.com/guides/pdf-to-markdown-how-it-works#scan-sample) for a reproducible example.
 
 ## A repeatable check
 
