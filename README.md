@@ -35,6 +35,8 @@ English recognition works best on clear printed text. It does not reconstruct th
 
 Use the same file when comparing settings. Keep the original input and the actual downloaded output, then record specific differences rather than reporting only that conversion succeeded. The included fixture contains English headings, emphasis, nested lists, a table, indented code and a link. It is a small example, not an accuracy benchmark or a promise about other documents.
 
+For a PDF-to-Markdown example you can reproduce, see the [three-tool comparison of reading order and small-print OCR](https://pdfmdtools.com/dataset#conversion-comparison). MarkItDown read the left column first on both test PDFs. The default PDFMDTools and PyMuPDF4LLM outputs alternated between columns. The [reproduction ZIP](https://pdfmdtools.com/examples/pdf-markdown-comparison-2026-11-28/comparison-files.zip) includes the three source PDFs, all nine Markdown outputs, and instructions to repeat the checks.
+
 ## File privacy and network boundaries
 
 Local file conversion takes place in the visitor's browser without uploading document contents to a conversion server. Loading the website and analytics still makes network requests. Remote Markdown URLs and externally hosted images may contact their hosts. Use local files when you want to avoid supplying a source URL, and review the site's [privacy policy](https://pdfmdtools.com/privacy) for page-visit data and affiliate requests.
