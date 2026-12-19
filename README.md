@@ -37,6 +37,14 @@ Use the same file when comparing settings. Keep the original input and the actua
 
 For a PDF-to-Markdown example you can reproduce, see the [three-tool comparison of reading order and small-print OCR](https://pdfmdtools.com/dataset#conversion-comparison). MarkItDown read the left column first on both test PDFs. The default PDFMDTools and PyMuPDF4LLM outputs alternated between columns. The [reproduction ZIP](https://pdfmdtools.com/examples/pdf-markdown-comparison-2026-11-28/comparison-files.zip) includes the three source PDFs, all nine Markdown outputs, and instructions to repeat the checks.
 
+## One handout per shift
+
+Use the [three-shift Markdown file](https://pdfmdtools.com/examples/markdown-to-pdf/handoff-2026-12-19/shift-cards.md) to test section breaks. Choose US Letter portrait, Arial 12 pt and 24 mm margins. Export once with **New page before each H2** off, then again with it on.
+
+In the December 19, 2026 run, continuous layout left the closing checklist link and note on page two, separate from the tasks. With breaks, each shift had its own sheet. Pandoc 3.9 plus Chrome also produced three separate sheets when we applied `h2 ~ h2 { break-before: page }` to the flat HTML fragment. This CSS targets later sibling headings. A long section can still run onto another page.
+
+[Compare the four PDFs and page checks](https://pdfmdtools.com/markdown-to-pdf#shift-cards). For a quick check, search for `00042`, `00073` and `00098` in the three-page output. Each code should appear on its own shift's page.
+
 ## File privacy and network boundaries
 
 Local file conversion takes place in the visitor's browser without uploading document contents to a conversion server. Loading the website and analytics still makes network requests. Remote Markdown URLs and externally hosted images may contact their hosts. Use local files when you want to avoid supplying a source URL, and review the site's [privacy policy](https://pdfmdtools.com/privacy) for page-visit data and affiliate requests.
