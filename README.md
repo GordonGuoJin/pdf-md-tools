@@ -13,6 +13,8 @@ This is a usage repository, not the website's source code, a standalone converte
 
 ## MD to PDF
 
+[Compare four release-note layouts](examples/release-notes/) to see when an H2 page break creates a cover sheet. The walkthrough includes Markdown sources, downloaded PDFs and page-by-page checks.
+
 1. Open the Markdown to PDF tool linked above.
 2. Paste the contents of [`examples/meeting-notes.md`](examples/meeting-notes.md), or choose your own Markdown file.
 3. Review the preview. Choose the available PDF page settings and download the PDF.
